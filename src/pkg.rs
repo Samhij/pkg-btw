@@ -16,7 +16,7 @@ impl Pkg {
             path.display()
         );
 
-        let output = process::Command::new("sh")
+        let output = process::Command::new("bash")
             .arg("-c")
             .arg(&script)
             .output()?;

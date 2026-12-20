@@ -146,7 +146,7 @@ pub fn build(pkg: &Pkg) -> Result<(), Box<dyn Error>> {
     run(Some(Path::new(&src_dir)), "tar", &["-xf", tarball])?;
 
     let script = format!("set -e; . {}/{}/Pkgfile; build", PORTS, pkg.name);
-    let status = process::Command::new("sh")
+    let status = process::Command::new("bash")
         .arg("-c")
         .arg(&script)
         .current_dir(&src_dir)
