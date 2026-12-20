@@ -7,7 +7,7 @@ use pkg_btw::build::build;
 use pkg_btw::install::{install_files, remove_package};
 use pkg_btw::list::list_packages;
 use pkg_btw::pkg::Pkg;
-use pkg_btw::{PORTS, green};
+use pkg_btw::{PORTS, check_deps, green};
 
 #[derive(Parser)]
 #[command(name = "btw", version, about = "pkg-btw: Manage packages")]
@@ -40,6 +40,7 @@ enum Commands {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let cli = Cli::parse();
+    check_deps()?;
 
     match cli.command {
         Commands::Install { package_names } => {

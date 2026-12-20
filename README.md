@@ -5,12 +5,12 @@ A small source-based package manager for Linux. The `btw` command builds package
 ## Requirements
 
 - Rust (edition 2024)
-- `curl`, `tar`, and `sh`
+- `bash`, `curl`, `tar`, `rm`, and `mkdir`
 - A ports tree at `/usr/ports/<package>/Pkgfile`
 
 ## Pkgfile
 
-A `Pkgfile` is a shell script that describes one package: its name and version, where to download the source, and how to build it. `btw` sources the file with `sh`, reads the variables, downloads and extracts the archive, then runs the `build` function.
+A `Pkgfile` is a shell script that describes one package: its name and version, where to download the source, and how to build it. `btw` sources the file with `bash`, reads the variables, downloads and extracts the archive, then runs the `build` function.
 
 Each port lives in its own directory under the ports tree. The directory name is the package name you pass to `btw`:
 
