@@ -3,4 +3,10 @@ name = "pkg-btw"
 version = "0.1.0"
 edition = "2024"
 
+[[bin]]
+name = "btw"
+path = "src/main.rs"
+
 [dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+elevate = "0.6.1"
